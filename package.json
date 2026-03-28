@@ -8,7 +8,7 @@
     "deploy": "hs project upload"
   },
   "dependencies": {
-    "@hubspot/ui-extensions": "^0.16.0"
+    "@hubspot/ui-extensions": "^0.12.3"
   },
   "devDependencies": {
     "@hubspot/cli": "^6.0.0"

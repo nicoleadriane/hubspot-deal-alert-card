@@ -2,6 +2,7 @@
   "name": "Deal Alert Card",
   "description": "CRM card that displays alerts based on a deal property percentage",
   "uid": "deal-alert-card",
+  "public": false,
   "scopes": [
     "crm.objects.deals.read"
   ],

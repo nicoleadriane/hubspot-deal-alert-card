@@ -26,8 +26,9 @@ function DealAlertCard({ context, fetchCrmObjectProperties }) {
   useEffect(() => {
     fetchCrmObjectProperties([PROPERTY_NAME])
       .then((properties) => {
-        const value = parseFloat(properties[PROPERTY_NAME]);
-        setPropertyValue(isNaN(value) ? null : value);
+        const raw = parseFloat(properties[PROPERTY_NAME]);
+        const value = isNaN(raw) ? null : raw * 100;
+        setPropertyValue(value);
         setLoading(false);
       })
       .catch((err) => {
@@ -84,13 +85,13 @@ function getAlertConfig(value) {
     return {
       variant: "error",
       title: "Acima da Meta",
-      message: `Este deal está em ${value}%, ou seja, ${value - 100}% acima da meta de 100%. Necessário revisão.`,
+      message: `Este deal está em ${value}%, ou seja, ${Math.round((value - 100) * 100) / 100}% acima da meta de 100%. Necessário revisão.`,
     };
   }
 
   return {
     variant: "warning",
     title: "Abaixo da Meta",
-    message: `Este deal está em ${value}%, ou seja, ${100 - value}% abaixo da meta de 100%. Ação necessária.`,
+    message: `Este deal está em ${value}%, ou seja, ${Math.round((100 - value) * 100) / 100}% abaixo da meta de 100%. Ação necessária.`,
     };
 }
