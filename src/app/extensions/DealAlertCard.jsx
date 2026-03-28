@@ -8,8 +8,7 @@ import {
   hubspot,
 } from "@hubspot/ui-extensions";
 
-// CONFIGURE: Change this to your deal property internal name
-const PROPERTY_NAME = "hs_deal_stage_probability";
+const PROPERTY_NAME = "conferencia_distribuicao_percentual";
 
 hubspot.extend(({ context, runServerlessFunction, actions }) => (
   <DealAlertCard
@@ -38,21 +37,21 @@ function DealAlertCard({ context, fetchCrmObjectProperties }) {
   }, [fetchCrmObjectProperties]);
 
   if (loading) {
-    return <Text>Loading...</Text>;
+    return <Text>Carregando...</Text>;
   }
 
   if (error) {
     return (
-      <Alert title="Error" variant="error">
-        Could not load deal property: {error}
+      <Alert title="Erro" variant="error">
+        Não foi possível carregar a propriedade do deal: {error}
       </Alert>
     );
   }
 
   if (propertyValue === null) {
     return (
-      <Alert title="No Data" variant="warning">
-        The property "{PROPERTY_NAME}" has no value for this deal.
+      <Alert title="Sem Dados" variant="warning">
+        A propriedade "{PROPERTY_NAME}" não possui valor para este deal.
       </Alert>
     );
   }
@@ -62,7 +61,7 @@ function DealAlertCard({ context, fetchCrmObjectProperties }) {
   return (
     <Flex direction="column" gap="medium">
       <Statistics>
-        <StatisticsItem label="Current Value" number={`${propertyValue}%`} />
+        <StatisticsItem label="Valor Atual" number={`${propertyValue}%`} />
       </Statistics>
 
       <Alert title={alertConfig.title} variant={alertConfig.variant}>
@@ -76,22 +75,22 @@ function getAlertConfig(value) {
   if (value === 100) {
     return {
       variant: "success",
-      title: "On Target",
-      message: "This deal is exactly at 100%. Everything is on track!",
+      title: "Na Meta",
+      message: "Este deal está exatamente em 100%. Tudo certo!",
     };
   }
 
   if (value > 100) {
     return {
       variant: "error",
-      title: "Above Target",
-      message: `This deal is at ${value}%, which is ${value - 100}% above the 100% target. Review may be needed.`,
+      title: "Acima da Meta",
+      message: `Este deal está em ${value}%, ou seja, ${value - 100}% acima da meta de 100%. Necessário revisão.`,
     };
   }
 
   return {
     variant: "warning",
-    title: "Below Target",
-    message: `This deal is at ${value}%, which is ${100 - value}% below the 100% target. Action may be required.`,
+    title: "Abaixo da Meta",
+    message: `Este deal está em ${value}%, ou seja, ${100 - value}% abaixo da meta de 100%. Ação necessária.`,
     };
 }
