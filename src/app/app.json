@@ -1,0 +1,18 @@
+{
+  "name": "Deal Alert Card",
+  "description": "CRM card that displays alerts based on a deal property percentage",
+  "uid": "deal-alert-card",
+  "scopes": [
+    "crm.objects.deals.read"
+  ],
+  "extensions": {
+    "crm": {
+      "cards": [
+        {
+          "file": "extensions/DealAlertCard.json",
+          "location": "crm.record.tab"
+        }
+      ]
+    }
+  }
+}

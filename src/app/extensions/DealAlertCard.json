@@ -1,0 +1,16 @@
+{
+  "type": "crm-card",
+  "data": {
+    "title": "Deal Progress Alert",
+    "uid": "deal-alert-card",
+    "location": "crm.record.tab",
+    "module": {
+      "file": "DealAlertCard.jsx"
+    },
+    "objectTypes": [
+      {
+        "name": "deals"
+      }
+    ]
+  }
+}

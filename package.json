@@ -1,0 +1,16 @@
+{
+  "name": "deal-alert-card",
+  "version": "1.0.0",
+  "description": "HubSpot CRM card - Deal alert based on property percentage",
+  "license": "MIT",
+  "scripts": {
+    "start": "hs project dev",
+    "deploy": "hs project upload"
+  },
+  "dependencies": {
+    "@hubspot/ui-extensions": "^0.16.0"
+  },
+  "devDependencies": {
+    "@hubspot/cli": "^6.0.0"
+  }
+}
